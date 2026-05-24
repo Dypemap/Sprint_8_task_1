@@ -6,17 +6,30 @@ from praktikum.ingredient_types import INGREDIENT_TYPE_FILLING, INGREDIENT_TYPE_
 
 class TestIngredient:
     @pytest.mark.parametrize(
-        'ingredient_type, name, price',
-        [
-            (INGREDIENT_TYPE_SAUCE, 'hot sauce', 100),
-            (INGREDIENT_TYPE_SAUCE, 'sour cream', 200),
-            (INGREDIENT_TYPE_FILLING, 'cutlet', 100),
-            (INGREDIENT_TYPE_FILLING, 'sausage', 300),
-        ],
+        'ingredient_type',
+        [INGREDIENT_TYPE_SAUCE, INGREDIENT_TYPE_FILLING],
     )
-    def test_ingredient_returns_attributes(self, ingredient_type, name, price):
-        ingredient = Ingredient(ingredient_type, name, price)
+    def test_get_type_returns_type(self, ingredient_type):
+        ingredient = Ingredient(ingredient_type, 'hot sauce', 100)
 
         assert ingredient.get_type() == ingredient_type
+
+    @pytest.mark.parametrize(
+        'name',
+        [
+            'hot sauce',
+            'горчица',
+            'sauce42',
+            'sauce-name',
+        ],
+    )
+    def test_get_name_returns_name(self, name):
+        ingredient = Ingredient(INGREDIENT_TYPE_SAUCE, name, 100)
+
         assert ingredient.get_name() == name
+
+    @pytest.mark.parametrize('price', [0, 100, 99.99, 1000])
+    def test_get_price_returns_price(self, price):
+        ingredient = Ingredient(INGREDIENT_TYPE_SAUCE, 'hot sauce', price)
+
         assert ingredient.get_price() == price

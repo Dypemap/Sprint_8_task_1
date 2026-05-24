@@ -21,5 +21,9 @@
 
 **Запуск автотестов и создание HTML-отчета о покрытии**
 
->  `$ pytest --cov=praktikum --cov-report=html`
+>  `$ pytest`
+
+Параметры coverage заданы в `pytest.ini`. Запускайте pytest из каталога `qa-python-project`.
+
+Флаг `--cov=praktikum` относится только к этому проекту. Для тестов других заданий (например, `test_user_update.py` из Sprint_8_task_2) его использовать нельзя — модуль `praktikum` не импортируется, и coverage выдаст предупреждения `module-not-imported` и `no-data-collected`.
 # Sprint_8_task_1
